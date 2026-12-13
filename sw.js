@@ -1,5 +1,5 @@
 /* OPEN CITY - service worker (PWA). Muda VERSAO a cada entrega para renovar o cache. */
-const VERSAO='opencity-v6.28';
+const VERSAO='opencity-v6.42';
 const ARQ=['./','index.html','manifest.json','img/logo.png','img/capa.jpg','img/icon-192.png','img/icon-512.png','img/icon-maskable-512.png','img/apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VERSAO).then(c=>Promise.all(ARQ.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==VERSAO).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});

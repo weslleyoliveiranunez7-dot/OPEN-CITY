@@ -218,3 +218,65 @@ v5.7 - Portas com triangulo amarelo, entrada automatica e interior das lojas - F
 [FALTA] testar desempenho no celular com varios NPCs por perto; motoristas de carro so mostram cabeca/tronco (cor da camiseta sorteada); modo 2D nao mudou.
 
 [FEITO] v6.28 combustivel, posto, pagamento Pix e empurrar veiculo sem gasolina.
+
+[FEITO] v6.29: tirado o rotulo generico "EDIFICIO" que flutuava sobre predios comuns no 3D (so lugares com nome aparecem); versao no sw.js e na tela de carregamento.
+[TESTADO] sintaxe (node --check) + Chromium headless: novo jogo, dialogo, andar a pe, sem erros no console. NAO testado em celular real.
+[FALTA] testar no celular: desempenho com varios NPCs, grau, camera arrastavel, instalacao do PWA; passeio inicial ainda em 2D; motoristas de carro so mostram cabeca/tronco.
+
+[FEITO] v6.30: opcoes legiveis em celular em pe/tela estreita (nomes nao ficam mais sobrepostos pelos botoes); capa do menu mais apagada em retrato para nao cobrir os botoes. Telas largas/deitadas nao mudam.
+[TESTADO] capturas no Chromium headless em 360x640 (antes/depois). NAO testado em celular real.
+[NOTA] corpo inteiro dos motoristas de carro descartado: o corpo fica escondido dentro do carro, nao compensa.
+[FALTA] testar no celular o desempenho, grau e camera; passeio inicial ainda em 2D.
+
+[FEITO] v6.31: rotulos de lugares no 3D nao aparecem mais no topo da tela (ficavam por tras do dinheiro/HUD). Sem erros no teste headless.
+[FALTA] igual a v6.30 (testar no celular; passeio inicial ainda 2D).
+
+[FEITO] v6.32: passeio inicial da cidade agora em 3D (camera aerea girando em volta de cada lugar: prefeitura, hospital, automoveis, forum, orla, rodovia, tunel, campo, haras). Sem WebGL continua o passeio 2D de reserva.
+[TESTADO] Chromium headless: passeio rodou com 6 capturas, sem erros e sem camera dentro de predio. NAO testado em celular real (desempenho do 3D no passeio).
+[FALTA] testar no celular: desempenho, grau, camera arrastavel, instalacao do PWA.
+
+[TESTADO] v6.32 PWA via servidor local (http): service worker ativou, cache opencity-v6.32 criado, nenhum arquivo com erro 404, recarregar sem internet abriu o jogo. Falta so testar a instalacao em celular real (precisa https, ex.: GitHub Pages).
+
+[FEITO] v6.33: quando surge uma emergencia (SAMU, Bombeiros, Defesa Civil) aparece um veiculo de socorro (branco / vermelho / laranja, com giroflex vermelho e amarelo) que vem de longe ate o local, para la e fica com as luzes; some quando a emergencia termina. Nao afeta a policia nem as estrelas.
+[TESTADO] Chromium headless: emergencia forcada, veiculo nasceu fora da tela, andou ate o local (~6 s), parou, sem erros. NAO testado em celular real. Os carros andam em linha reta (como a policia), podem atravessar predios.
+[FALTA] viaturas indo ate o local de crimes; testar no celular; ônibus visiveis; botao do celular no HUD; feira livre.
+
+[FEITO] v6.34: em incendio (Bombeiros) e alagamento (Defesa Civil) agora vao DOIS veiculos ao local: o de socorro + uma viatura da PM. Mal subito (SAMU) continua com so a ambulancia.
+[NOTA] os crimes do jogo so acontecem pelo jogador (estrelas); a policia ja vai atras dele, entao "viaturas indo a crimes" foi feito como apoio nas emergencias.
+[TESTADO] Chromium headless: 2 veiculos nasceram, chegaram e pararam, sem erros. NAO testado em celular real.
+
+[FEITO] v6.35: onibus no transito (cerca de 12% dos carros do transito): corpo longo e alto, cores amarelo/verde/laranja, mais lento (80). Nao da para roubar/dirigir onibus. So no modo 3D; no 2D de reserva aparece como carro comum.
+[TESTADO] Chromium headless: onibus nasceram sozinhos e andaram sem erros; visual conferido de perto/de lado (amarelo comprido com janelas). NAO testado em celular real.
+[FALTA] onibus nao tem parada nem rota; carro atras pode encostar no onibus (caixa de colisao e de carro comum); testar no celular; botao do celular no HUD; feira livre.
+
+[FEITO] v6.36: ILUSTRACOES ANIMADAS nas cenas da historia (antes era so texto). Modulo "IL" em index.html (procure "v6.36: ilustracoes"). Uma tela cheia desenhada por cima do jogo aparece quando a fala bate com uma regra (lista RL) e some quando o dialogo acaba. Cenas: office (discussao -> empurrao -> Afonso cai -> silencio), acidente (bola, crianca, freada), policia, poca (reflexo da viatura), caos (gritos/luzes na prisao), briga (patio), tempestade, tribunal (martelo), praia (ataque do Jeremias), mar (final).
+[COMO ADICIONAR CENA NOVA] 1) criar funcao em SC_ (t=tempo da cena, pt=tempo da fase, ph=fase) usando fig() para personagens e car2() para carros; 2) adicionar regra em RL: [/trecho da fala/,'nome',fase].
+[TESTADO] Chromium headless: as 12 cenas desenham sem erro; cena do chefe e do acidente rodaram com as falas reais e a ilustracao some no fim. NAO testado em celular real.
+[FALTA] ilustrar outras falas das missoes (so as 49 falas de narracao + as 2 cenas iniciais foram cobertas); musica/sons proprios nas cenas; testar desempenho no celular.
+
+[FEITO] v6.37: (1) SISTEMA DE ESQUENTAR O MOTOR (carros e motos a motor): temperatura v.ht 0..1, sobe com acelerador/rotacao alta e pouca velocidade, esfria com vento, chuva e parado sem acelerar. Aviso em 78%, SUPERAQUECIDO em 100% (potencia cai pela metade) ate voltar a 70%. Barra laranja de temperatura no painel de velocidade. Bicicletas nao esquentam. (2) Novas motos na concessionaria: Yamaha XT 660 R e Yamaha XTZ 250 Lander.
+[TESTADO] Chromium headless: temperatura sobe com acelerador, aviso/superaquecimento disparam, sem erros. Nao medi o ritmo exato em estrada livre nem o visual das XT no celular.
+[PEDIDOS DA LISTA AINDA NAO FEITOS] helicoptero; moto "ir pro lado e pro outro" (precisa explicar melhor); mover/colocar retrovisor (os retrovisores ja existem no modelo, falta opcao de ajustar); cor da moto depois de comprada (hoje escolhe na compra/montagem); "quanto melhor o grafico mais publico" (explicar). JA EXISTEM: marcha manual/automatica (tecla V), molejo (menu de ajustes), Africa Twin e outras motos.
+
+[FEITO] v6.38: DINHEIRO LIMPO x SUJO, LAVAGEM, BITCOIN e TIGRINHO (modulo em index.html, procure "v6.38: dinheiro sujo"). Acesso: Celular -> "Finanças · Bitcoin · Tigrinho".
+- Dinheiro sujo (S.dirty): vem de carro roubado (40% de chance de achar $40-220 no carro) e de vender carro roubado no desmanche (perto de OFICINA, $300-800, 30% de chance de estrela). Aparece no HUD embaixo do saldo ("sujo $"). Nao da para gastar.
+- Lavagem: perto de loja de roupas, oficina, concessionaria ou loja de automoveis. Taxa 30%. Risco de a policia ser avisada (8% + valor/6000, ate 33%).
+- Apreensao: na consulta da blitz, com mais de $250 sujo, 60% de chance de perder tudo.
+- Bitcoin (S.btc, preco BTC.p, salvo em S.btcp): preco muda a cada 3s com tendencia e choques raros; comprar/vender (venda taxa 2%); "Lavar sujo em Bitcoin" converte todo o sujo com taxa 15% e sem risco de apreensao.
+- Tigrinho (overlay proprio): 3x3, 5 linhas, tigre coringa, apostas 10-250, auto x10. Retorno simulado ~92% (a casa leva ~8%). Dinheiro fictico do jogo.
+[TESTADO] Chromium headless: lavar longe (recusa) e perto (70% limpo), comprar BTC, lavar em BTC, girar Tigrinho, sem erros; telas conferidas no tamanho de celular deitado. NAO testado em celular real.
+[FALTA] mais fontes de dinheiro sujo (roubos a pedestres/lojas, trafico); preco do BTC nao muda com noticias; extrato do banco nao lista lavagem/BTC; testar no celular.
+
+## v6.39 - pressao policial
+- Estrelas no canto superior direito: contorno=investigacao, cinza=busca, branca=perseguicao, piscando=despistando, vermelha=cancelada (investigacao continua).
+- Provas: arma, identidade, roupa, camera. Trocar de roupa anula a prova de roupa; oficina (pintura) e prisao limpam o caso.
+
+## v6.40 - graficos 3D
+- Cor mais viva, ceu e brilho do sol, sombras, palmeiras e ipes, toldos, placas e caixas d'agua, 48 pedestres.
+
+## v6.41 - acervo de roupas
+- Loja de roupas > Acervo completo: 4 looks, partes de cima, de baixo, calcados e acessorios. Balaclava impede identificacao.
+
+## v6.42 - motos
+- Rodas com raios, aro e disco; para-lamas, retrovisores, escape, motor, lanterna, setas, pincas; 5 adesivagens na oficina.
+- Corrigido: acervo da v6.41 derrubava o modo 3D (peca is not defined); XT e XTZ sem modelo 3D.
