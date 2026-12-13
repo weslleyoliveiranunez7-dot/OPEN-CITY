@@ -1,0 +1,220 @@
+OPEN CITY - ETAPAS (arquivo para continuar em outra IA)
+
+REGRAS: preservar recursos existentes, nao remover nada sem autorizacao, sem botoes decorativos,
+avancar uma versao por vez e esperar autorizacao do usuario. Arquivo unico: index.html (Canvas puro).
+Notas detalhadas de cada versao: PROGRESSO.md (e comentario no fim do index.html).
+
+[FEITO] v0.1 prototipo: ruas, calcadas, predios, personagem 8 direcoes, camera, colisoes, joystick, iluminacao.
+[FEITO] v0.2 cidade: mapa 8x6 quarteiroes, 5 bairros, avenidas, becos, pracas, estacionamentos, postos, zoom.
+[FEITO] v0.3 personagem: correr, atributos, interacoes (E/AGIR), XP e nivel.
+[FEITO] v0.4 veiculos: transito, roubar/dirigir carros e motos, grau na moto.
+[FEITO] v0.5 pedestres andando, semaforos, transito para no vermelho.
+[FEITO] v0.6 HUD novo com minimapa e velocimetro, jogo na horizontal no celular.
+[FEITO] v0.7 economia/inventario: mochila, itens, oficina (vender, turbo, pintura).
+[FEITO] v0.8 missoes: entrega, corrida, grau.
+[FEITO] v0.9 policia (1-5 estrelas) e faccoes (Tubaroes, Corujas).
+[FEITO] v1.0 menu (P), progressao, ranking local e salvamento automatico (localStorage).
+[FEITO] v1.1 identidade brasileira: bairros e ruas renomeados, barbearia, feira, restaurante, UBS, hospital.
+[FEITO] v1.2 documentos (RG, CPF, Titulo, Reservista, CTPS, Passaporte, CNH) e app BRASIL DIGITAL.
+[FEITO] v1.3 empregos e carreiras: 11 profissoes, turnos, promocoes.
+[FEITO] v1.4 governo e politica: prefeito, orcamento, Camara, eleicao a cada 12 meses (tudo ficticio).
+[FEITO] v1.5 instituicoes e justica: processos, defesa, penas, concursos publicos, Bombeiros e Penitenciaria.
+[FEITO] v1.6 (Prompt 16 cultura) calendario real, eventos, menu Cultura (participar, barraca) e paredao com som original: data real no HUD, menu Calendario, 21 eventos (feriados, festas, datas,
+        campanhas) com efeitos de jogo (XP, promocoes, pagamento de missoes, repartições fechadas,
+        adicional de feriado, 13o salario). Datas de documentos/processos usam a data do jogo.
+
+[TESTADO] so sintaxe (node --check). NAO testado em navegador/celular real.
+
+[FEITO] v1.7 vida social (P17): 10 NPCs com rotina e afinidade, convites e aniversarios, time do coracao, grupos.
+
+[FEITO] v1.8 servicos publicos (P18): saude, educacao, onibus, assistencia, zeladoria 156 e emergencias.
+
+[FEITO] v1.9 celular (P19): 11 apps com dados reais (banco com extrato, mapa, agenda, noticias, empregos...).
+
+[FEITO] v2.0 integracao (P20): teste em ambiente simulado, bug grave corrigido (mapa nao tinha prefeitura/hospital/terminal/escola/UBS),
+        menu sem duplicacao (itens ficam no Celular). Detalhes em PROGRESSO.md.
+[TESTADO] simulado em Node (1 ano de jogo, 34 telas, saves antigos). NAO testado em navegador/celular real.
+
+[FALTA] v2.1 a definir: propriedades/moradia e patrimonio, NPCs com rotina no mapa, onibus e viaturas visiveis, festas decoradas,
+        governo estadual/federal, feira livre, futebol jogavel, idade fixa em 22. Testar em celular real.
+
+[FEITO] v2.1 experiencia: direcao por botoes (esq/dir/acelerar/freio/grau), velocidade menor, textos fora do centro,
+        mapa 5x maior com rodovias retas vazias, jogo mais leve, menu de pausa estilo GTA com ajustes,
+        tela de carregamento estilo GTA + menu inicial (Novo jogo, Continuar, Opcoes).
+[TESTADO] sintaxe + teste simulado em Node. NAO testado em celular real.
+
+
+[DOCUMENTACAO v2.2] roteiro de 72 missoes, 14 flashbacks, 24 cadeias secundarias, storyboard da missao 01 e plano de producao adicionados.
+[NAO IMPLEMENTADO] campanha e cutscenes ainda precisam ser programadas no index.html.
+[PROXIMA] v2.3 sistema de missoes narrativas + dialogos/cutscenes + vertical slice da missao 01.
+
+
+[DOCUMENTACAO v2.3] matriz de sistemas por missao, desbloqueios permanentes e ordem de producao adicionados.
+[NAO IMPLEMENTADO] mecanicas ainda precisam ser programadas e testadas no jogo.
+
+
+OPEN CITY v2.4 — DOCUMENTAÇÃO ADICIONADA
+- Paredão automotivo instalável e portátil.
+- MP3 local selecionado pelo jogador no celular.
+- Encontros automotivos e sistemas complementares.
+- Roteiro de implementação Claude dividido em etapas.
+- Planejamento apenas; implementação ainda depende das etapas de desenvolvimento.
+
+[FEITO] v2.6: polimento (mapa maior, praia, colisao, direcao) + motor de historia e Missao 01 "Turno de Risco" (botao de livro).
+[TESTADO] missao 01 completa em simulacao Node. NAO testado em celular.
+[FALTA] audio/animacoes da missao 01; missao 02; etapas do paredao/MP3.
+
+[FEITO] v2.7: Missoes 03 "A Cidade Ouviu" e 04 "Sem Testemunha Perfeita" (conteudo da 02 ja esta no fim da 01).
+[TESTADO] 01-04 em simulacao Node. NAO testado em celular.
+[PROXIMA] Missao 05 "A conta de Celina".
+
+[FEITO] v2.8: Missoes 05 "A Conta de Celina" e 06 "Recomeco de Aplicativo".
+[TESTADO] 01-06 em simulacao Node. NAO testado em celular.
+[PROXIMA] Missao 07 (inicio do cap. 2 segue ate a 13).
+
+[FEITO] v2.9: Capitulo 2 completo (missoes 07-13).
+[TESTADO] 01-13 em simulacao Node. NAO testado em celular.
+[PROXIMA] Capitulo 3 (missoes 14-22).
+
+[FEITO] v3.0: Capitulo 3 completo (missoes 14-22).
+[TESTADO] 01-22 em simulacao Node. NAO testado em celular.
+[PROXIMA] Capitulo 4 (missoes 23-31).
+
+[FEITO] v3.1: Capitulo 4 completo (missoes 23-31).
+[TESTADO] 01-31 em simulacao Node. NAO testado em celular.
+[PROXIMA] Capitulo 5, prisao (missoes 32-42).
+
+[FEITO] v3.2: Capitulo 5 "Pavilhao 9" (32-42) com patio murado.
+[TESTADO] 01-42 em simulacao Node. NAO testado em celular.
+[PROXIMA] Capitulo 6 (43-50).
+
+[FEITO] v3.3: Capitulo 6 (43-50).
+[TESTADO] 01-50 em simulacao Node. NAO testado em celular.
+[PROXIMA] Capitulo 7 (51-56).
+
+[FEITO] v3.4: Capitulo 7 (51-56) "O sofa, a porta e a frase".
+[TESTADO] sintaxe (node --check). NAO testado em celular.
+[PROXIMA] Capitulo 8 (57-63), Colombia.
+
+[FEITO] v3.5: Capitulo 8 "Do outro lado do mapa" (57-63), Puerto Esmeralda.
+[TESTADO] sintaxe (node --check). NAO testado em celular.
+[PROXIMA] Capitulo 9 (64-68).
+
+[FEITO] v3.6: Capitulo 9 "O que continuou sem voce" (64-68).
+[TESTADO] sintaxe (node --check). NAO testado em celular.
+[PROXIMA] Capitulo 10 (69-72), final.
+
+[FEITO] v3.7: Capitulo 10 (69-72) final da campanha. Davi e Jeremias morrem; Maria Lucia tambem (sem metodo mostrado); Tomas fica com Celina.
+[TESTADO] sintaxe (node --check). NAO testado em celular.
+[PROXIMA] testes em celular real, audio/animacoes, paredao/MP3 (v2.4), flashbacks e secundarias.
+
+[FEITO] v3.8: motor de cutscene leve (bloco "v3.8" no index.html, antes do botao de livro): barras de cinema, zoom lento, fade, flash, tremor de tela e sons gerados em WebAudio (sirene, trovao, batida, onda, ping, contagem). Ativa sozinho em todo dialogo de historia; efeitos por palavra-chave (alarme, chuva/clarao, audiencia, aniversario, contagem 71, mar, FIM).
+[TESTADO] sintaxe + teste em Chromium headless (barras, flash, fade FIM, sem erros). NAO testado em celular real.
+[FALTA] animacao de personagens, camera que foca NPC, trilha, storyboard completo da missao 01.
+
+[FEITO] v3.9: atores em cena (ate 3 NPCs aparecem ao redor do Davi com cor propria por nome) e camera que acompanha quem fala; Davi olha para o interlocutor. Bloco "v3.9" no index.html.
+[TESTADO] sintaxe + Chromium headless (sem erros). NAO testado em celular real.
+[FALTA] animacao de gestos, trilha, storyboard completo da missao 01, paredao/MP3 (v2.4).
+
+[FEITO] v4.0: app MUSICA no Celular (etapa 5 do roteiro v2.4): escolher MP3 pelo seletor de arquivos (varios), fila, tocar/pausar, anterior/proxima, volume, aleatorio, limpar. Arquivos ficam so no aparelho (nao sao enviados nem salvos; ao recarregar a fila zera). Modo paredao: reforco de grave (lowshelf +14 dB) quando dirigindo.
+[TESTADO] sintaxe + Chromium headless (seletor, fila, tocar). NAO testado com MP3 real nem em celular.
+[FALTA] paredao como item instalavel por veiculo (garagem/oficina), encaixe portatil, mixagem por distancia, playlists salvas (IndexedDB), cutscene/trilha.
+
+[FEITO] v4.1: paredao por veiculo. Oficina (so carros): comprar $250, retirar (vai pra Mochila como item Paredao) e instalar da mochila. Modo paredao da Musica so liga dentro de carro com paredao; grave +14 dB e volume cai com a distancia (700 px) quando o jogador sai do carro. Moto nao aceita.
+[TESTADO] sintaxe + Chromium headless (app Musica sem erros). Oficina/paredao NAO testados em jogo (precisa dirigir ate a oficina).
+[FALTA] salvar paredao por veiculo (veiculos nao sao salvos), animacao/encaixe visual, playlists salvas (IndexedDB), trilha.
+
+[FEITO] v4.2: paredao visivel no porta-malas do carro (caixa com 2 alto-falantes); pulsa com o grave e anel de onda quando o modo paredao esta tocando.
+[TESTADO] sintaxe + carga no Chromium sem erros. Visual NAO conferido em jogo.
+[FALTA] playlists salvas (IndexedDB), salvar paredao por veiculo, trilha.
+
+[FEITO] v4.3: biblioteca de musica salva no navegador (IndexedDB 'opencity_music'): MP3 escolhidos continuam na fila ao recarregar; "Limpar fila" apaga tudo. Nada e enviado a servidor.
+[TESTADO] Chromium headless: adicionar, recarregar e fila restaurada. NAO testado em celular real.
+[FALTA] remover faixa individual, salvar paredao por veiculo, trilha.
+
+[FEITO] v4.4 (pacote de sistemas do BANCO_DE_SISTEMAS): 
+ - Combustivel por veiculo (cai com a velocidade; <15% avisa; 0% = 15% da velocidade); Oficina abastece ($0,40 por %) e mostra o nivel.
+ - Musica: remover faixa atual (apaga tambem do IndexedDB).
+ - Celular > Foto: tira print do jogo e baixa PNG (contador G.fotos).
+ - Trilha: pad ambiente gerado (4 acordes, volume baixo) durante dialogos/cutscenes.
+[TESTADO] sintaxe + Chromium (foto baixa PNG, sem erros). Combustivel/oficina NAO testados dirigindo; celular real NAO testado.
+[PROXIMOS SISTEMAS sugeridos]: clima e chuva, lavagem/sujeira, radio ficticio, futebol/sinuca/fliperama, moradia e mobilia.
+
+[FEITO] v4.5: linguagem forte (palavroes) em ~50 falas da campanha (Raul, Leo, Bira, Tonho, Maria Lucia, Jeremias, Nando, Celina etc.), mantendo o sentido original das cenas. Sem ofensas a grupos; so palavrao comum.
+[TESTADO] sintaxe + carga no Chromium.
+
+[FEITO] v4.6: mais palavroes (segunda leva, ~65 falas) em todos os capitulos. Total ~115 falas com linguagem forte.
+[TESTADO] sintaxe + carga no Chromium.
+
+[FEITO] v4.7: CLIMA (chuva aleatoria a cada 1-2,5 min: gotas, escurecimento, som de chuva, carros ~8% mais lentos; app Celular > Clima) e RADIO ficticio (3 estacoes originais geradas no codigo: Mare FM, Periferia 98, Noturna 87, com locutor; Musica > Radio).
+[TESTADO] sintaxe + Chromium (radio liga, app Clima abre, sem erros). Chuva visual/som NAO conferidos em jogo; celular real NAO testado.
+[PROXIMOS] lavagem/sujeira, futebol/sinuca/fliperama, moradia e mobilia.
+
+[FEITO] v4.8: SUJEIRA/LAVAGEM (carro suja com a distancia, mais na chuva; mancha marrom visivel; Oficina lava por $15) e FLIPERAMA (Celular > Fliperama: 20s, 9 botoes, ganha $2 por acerto, max $60, esfria 60s).
+[TESTADO] sintaxe + Chromium (fliperama contou acertos, sem erros). Sujeira/lavagem NAO testadas dirigindo; celular real NAO testado.
+[PROXIMOS] futebol de bairro, sinuca, moradia e mobilia, pesca.
+
+[FEITO] v4.9: MORADIA E MOBILIA (Celular > Moradia): 3 imoveis para alugar (Kitnet $120, Casa $260, Apto $420 por mes de jogo; cobranca a cada 30 dias, atraso derruba reputacao), 6 moveis com conforto, dormir (restaura vida/energia, bonus de velocidade pelo conforto, espera 90s), patrimonio (saldo + 60% dos moveis). Salvo junto com G (save normal).
+[TESTADO] sintaxe + Chromium (alugar kitnet, sem erros). Cobranca mensal/dormir NAO testados em jogo longo; celular real NAO testado.
+[PROXIMOS] futebol de bairro, sinuca, pesca, propriedades compraveis.
+
+[FEITO] v5.0: LAZER (Celular > Lazer): Pesca arcade (5 lances, fisgar na faixa verde, $8 por peixe, esfria 45s) e Penaltis (5 chutes, escolhe canto, $10 por gol, esfria 60s).
+[TESTADO] sintaxe + Chromium (os dois minigames jogaram ate o fim e pagaram, sem erros). Celular real NAO testado.
+[PROXIMOS] sinuca, propriedades compraveis, futebol jogavel no campo, encontros de carros.
+
+
+v5.1 - HUD, menu e Concessionaria de motos - FEITO (testado em navegador headless; NAO testado em celular real)
+- Concessionaria com 6 motos, test-drive 60s, compra, motos salvas (ate 6); HUD novo; menu em grade; Garagem
+- Backup: index-v5.0.bak.html - detalhes em CHANGELOG-v5.1.md
+
+
+v5.7 - Portas com triangulo amarelo, entrada automatica e interior das lojas - FEITO
+[FEITO] Triangulo amarelo (2D e 3D) na porta no lugar do botao AGIR. Ao chegar perto da porta (a pe) voce entra sozinho; ao sair fica sem reentrar ate se afastar.
+[FEITO] Interior (tela propria, joystick/WASD/E): funcionario no balcao, estantes com produtos, saida com triangulo. Tipos: loja geral (mercado, padaria, farmacia etc -> menu de compras de antes), armaria (-> arsenal), concessionaria de motos (-> tela de motos de antes), LOJA DE ROUPAS (nova) e AUTOMOVEIS (nova).
+[FEITO] Loja de roupas: 6 camisetas e 5 calcas; compra e veste (aparece no personagem em 2D e 3D); salva no save.
+[FEITO] Automoveis: 4 carros (Hatch $3500, Sedan $7800, Picape $11000, Esportivo $16500); comprado, sai na porta e voce ja entra nele; carros comprados voltam ao abrir o jogo (limite 6).
+[FEITO] As duas lojas novas sao prédios comerciais repetidos renomeados (layout da cidade nao muda); aparecem em Celular > Mapa.
+[NAO MUDA] Hospital, UBS, prefeitura e outros publicos continuam com o botao AGIR.
+[TESTADO] sintaxe + Chromium headless: entrar/sair das lojas, compra de camiseta, compra de carro, triangulo em 2D. Triangulo em 3D conferido so em parte (camera do teste). NAO testado em celular real, nem andando ate a porta com o joystick.
+[LIMITES] Os 4 carros so mudam de cor/preco (mesma fisica). Nao entra na loja com estrelas de procurado. Mundo fica pausado dentro da loja.
+[FALTA] provador/pre-visualizacao, bone/oculos, mais itens nas estantes, atendente com falas, motos dentro da loja de motos mais detalhadas, minimapa das 2 lojas novas.
+
+[FEITO] v6.12: grau so com o botao GRAU (acelerador nao empina mais sozinho); camera arrastavel com o dedo (3D gira/sobe, 2D desloca, volta sozinha); som de carro/moto refeito; texturas do chao (asfalto, calcada, grama) e janelas 3D variadas; personagens 2D/3D com mais detalhes; zip limpo (sem .bak, docs/ e CHANGELOG unico).
+[TESTADO] so sintaxe (node --check). NAO testado em navegador/celular real.
+[FALTA] testar em celular real: sensibilidade do arrasto da camera, volume/timbre do motor, se o grau esta no ponto certo; texturas 3D de predios mais detalhadas; personagens 3D maiores/mais variados.
+
+[FEITO] v6.13: PWA (manifest.json, sw.js, img/ com logo, capa e icones; botao Instalar nos AJUSTES); modo 2D tirado das opcoes (sempre 3D; 2D fica so de reserva sem WebGL e no passeio inicial da cidade); menu novo com logo e capa; opcoes agrupadas com botoes segmentados (+FPS, sensibilidade e retorno da camera, volume do motor, tela cheia, restaurar padroes); tela inicial com logo e capa.
+[TESTADO] so sintaxe (node --check). NAO testado em navegador/celular real.
+[FALTA] testar no celular: instalacao do PWA (precisa https), layout do menu e da tela inicial em varios tamanhos de tela; trocar o passeio inicial 2D por 3D; mudar VERSAO em sw.js a cada entrega.
+
+[FEITO] v6.14: bug da praia (pontos da historia caiam no mar; agora vao para a areia); missoes livres: relogio so corre com veiculo/moto, tempo da corrida pela distancia, entrega paga por distancia, bonus de tempo, distancia em metros, textos claros.
+[TESTADO] sintaxe + calculo do ponto da praia em Node. NAO testado em navegador/celular real.
+[FALTA] testar no celular o capitulo da praia de ponta a ponta; passeio inicial ainda em 2D; mais tipos de missao livre (taxi, perseguicao) se ele quiser.
+
+[FEITO] v6.15: HUD com icones vetoriais brancos (sem emojis/botoes coloridos); aviso central (toast) escondido.
+
+[FEITO] v6.16: protagonista a pe (3D) com malha arredondada: dreads, barba, gola V. [FALTA] piloto na moto e NPCs.
+
+[FEITO] v6.17: protagonista com proporcoes humanas (pernas maiores, cabeca menor, ombros e cintura).
+
+[FEITO] v6.18: NPCs, pilotos e motoristas com modelo humano; protagonista na moto sem capacete; carros com vidros abertos. [FALTA] testar desempenho no celular.
+
+[FEITO] v6.19: carros com carroceria arredondada, caixas de roda, aerofolio, lanternas e vidros escuros translucidos.
+
+[FEITO] v6.20: vidros solidos, corrigida deformacao nas caixas de roda, para-choques, grade, maçanetas, rodas mais redondas.
+
+[FEITO] v6.21: modelo novo da Factor 150 (preta, faixa vermelha); aparece nas ruas e na concessionaria.
+
+[FEITO] v6.22: mini sistemas (pontos de grau, fino, moedas, desafios, buzina, recordes salvos); velocimetro reposicionado.
+
+[FEITO] v6.25: protagonista reestruturado para ficar parecido com a referencia (estilo GTA SA): cabelo curto com degrade (substitui os dreads so no protagonista; dreads continuam disponiveis para NPCs), rosto mais definido (palpebras, iris, macas do rosto, narinas, labio inferior, queixo, barba rala), camiseta azul-marinho com gola, barra e swoosh branco, alca transversal + bolsa FILA, tatuagem fechando o braco, bermuda jeans escura destruida com cordao branco e X, meias brancas e tenis com sola, maos com dedos e polegar.
+[REGRA] Se o jogador comprar calca na loja de roupas, volta a calca comprida; se comprar camiseta, vale a cor comprada (bolsa/alca continuam).
+[TESTADO] sintaxe (node --check) + Chromium headless: capturas de frente e rosto ampliado. Vertices do heroi: 7.9 mil -> 14.2 mil (limite 180 mil; total na cena de teste 53 mil). NAO testado em celular real.
+[FALTA] testar desempenho no celular; piloto na moto ainda usa jaqueta/calca antiga (so a cabeca nova); NPCs ainda no modelo anterior; modo 2D nao mudou; ajustar proporcoes/tom de pele se quiser mais proximo da foto.
+
+[FEITO] v6.26: modelo novo aplicado ao PILOTO NA MOTO (protagonista: camiseta azul-marinho, alca + bolsa FILA, tatuagem no braco, bermuda, meias e tenis; NPCs pilotos com roupa propria) e a TODOS os NPCs/pedestres/personagens da historia, com roupas sorteadas: cor da camiseta (14 cores), estampa (lisa, swoosh, faixa, bloco), manga curta ou longa, bermuda ou calca (8 cores), bolsa transversal, tatuagem, remendos e cordao na bermuda, tenis com sola e meias.
+[AJUSTE] NPCs com detalhe so quando ha folga de vertices (reserva do heroi subiu de 30 mil para 45 mil de 180 mil). Longe, o modelo simples usa a cor da camiseta sorteada.
+[TESTADO] sintaxe + Chromium headless (capturas do piloto e de NPCs). NAO testado em celular real.
+[FALTA] testar desempenho no celular com varios NPCs por perto; motoristas de carro so mostram cabeca/tronco (cor da camiseta sorteada); modo 2D nao mudou.
+
+[FEITO] v6.28 combustivel, posto, pagamento Pix e empurrar veiculo sem gasolina.
