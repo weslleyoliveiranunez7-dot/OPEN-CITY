@@ -255,3 +255,5 @@ Sem erros de console; compra, pilotagem (África a 130 km/h), test-drive expiran
 - Oficina e velocimetro mantidos. Modo 3D: empurrar usa a animacao normal de andar
 - Pagamento Dinheiro/Pix em todas as lojas (itens, comida, farmacia etc.)
 - Emote "Danca do Casacao" (tecla G / botao 💃 a pe): balanco, maos no cabelo, maos atras da cabeca, bracos pra cima e giro final; mover-se cancela
+- v6.28d: passinho do emote (pernas abertas, peso alternando), dt suavizado + resolucao adaptativa em todas as qualidades, botao de emote no estilo dos outros com icone SVG, grau com mola suave (equilibrio .72/.82/.95)
+- v6.28e: despiste da policia: radio de visao 280, viatura mais lenta (150+16*estrelas, 115+8 sem ver, x CFG.sp), calma 7s (4s na favela), area de busca menor, sem reforco novo enquanto despista
