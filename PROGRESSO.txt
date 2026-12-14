@@ -375,3 +375,36 @@ v5.7 - Portas com triangulo amarelo, entrada automatica e interior das lojas - F
         +2 conquistas (fazendeiro, relampago) -> total 17. sw.js = opencity-v6.56.
 [TESTADO] Chromium headless: sem erros de console, os 50 sistemas abrem e rodam. NAO testado em celular real.
 [FALTA] testar no A04; mini sistemas visiveis no mapa (nao so no menu); ajustar premios se ficar facil.
+
+[FEITO] v6.57 - POLIMENTO FINAL: desempenho (jogo travando) + todos os botoes em vetor (SVG).
+  VETORES: modulo novo OCI (script pequeno antes do script principal) com 103 icones SVG de traco (seguem a cor do botao, nitidos em qualquer tela).
+        Botoes trocados: missoes, mochila, zoom +/-, menu, livro, 1a pessoa, setas do volante, pes/deitar/peito no tanque, RACHAR, mini sistemas, fechar (X),
+        itens do menu pausa (grade), concessionaria e montador de moto (visao do piloto, girar, empinar, test-drive), seta do montador, tiro/trocar/recarregar arma,
+        polícia (Parar/Fugir) e TODOS os paineis (celular, garagem, hub dos 50 mini sistemas etc.): o painel() converte o emoji do inicio do rotulo em icone.
+        Emoji sem icone proprio cai num ponto simples. OCI.fill(el,'emoji texto') / OCI.s('nome') / OCI.scan(raiz) para usar em botoes novos.
+  DESEMPENHO: (1) luzes: nao ordena mais todos os postes e carros a cada quadro (selecao parcial dos mais proximos, sem criar arrays);
+        (2) velocimetro so reescreve o HTML quando o texto muda (antes recriava o DOM a cada 3 quadros dirigindo);
+        (3) WebGL sem antialias fora da qualidade maxima (pesa muito em GPU de celular simples; a resolucao dinamica ja suaviza);
+        (4) resolucao dinamica reage mais rapido (cai apos ~0,5 s abaixo de ~47 FPS; antes 1 s abaixo de 41 FPS);
+        (5) removido backdrop-filter:blur dos menus de tela cheia (menu pausa, concessionaria, montador) que desfocava o 3D inteiro.
+  Arquivos modificados: index.html, sw.js (opencity-v6.57), PROGRESSO.txt.
+[TESTADO] sintaxe (node --check) dos 3 scripts e teste do modulo de icones (rotulos reais dos paineis). NAO abri o jogo em navegador nem em celular real
+        (sem navegador neste ambiente) - o ganho de FPS foi estimado pelo codigo, NAO medido.
+[FALTA] testar no A04: FPS (ligar o contador em Ajustes), ver se os icones ficaram bons nos botoes grandes do volante; se ainda travar, proximos alvos:
+        geometria 3D reenviada inteira a cada quadro (bufferData), distancia de desenho dos predios (R=620) e a quantidade de NPCs/carros perto.
+
+[FEITO] v6.58 - MAIS BRASIL NO MAPA (referencias: pasta Veasil.zip, fotos de botequim, orelhao, bandeirinhas, cadeira de plastico, praia...).
+  Modulo "v6.58" no fim do script do index.html (usa o gancho window.castDraw3; desliga com window.BR3.on=0). So decoracao 3D de caixas, sem colisao.
+  - ORELHAO amarelo (cabine com abertura escura) ao lado de postes; MESA + CADEIRAS DE PLASTICO vermelhas/brancas com garrafa e copos;
+    PILHA DE ENGRADADOS coloridos; BARRACA DE CHURRASQUINHO (churrasqueira com brasa, guarda-sol vermelho/branco, fumaca animada, mesa e cadeiras);
+    BARRACA DE COCO (mesa com cocos verdes); BANDEIRINHAS verdes/amarelas/azuis/brancas esticadas entre dois postes (estilo Copa/festa junina);
+    BANDEIRA DO BRASIL (verde, losango amarelo, circulo azul) na fachada de ~14% dos predios; BARES (predios BAR, PADARIA, MERCEARIA, LANCHONETE, PASTELARIA)
+    ganham mesas, cadeiras e engradados na calcada; PRAIA (faixa de areia nas bordas do mapa): guarda-sois coloridos com cadeiras amarelas e coqueiros.
+  - Posicoes vem de HX() em cima dos postes/predios/areia existentes (mapa igual toda vez). Desenha so ate 400 px da camera, no maximo 50 itens por quadro
+    e para se passar de ~12 mil vertices extras (para nao voltar a travar).
+  - Marcas e logos reais NAO foram usados (engradados e bandeiras sao genericos).
+  Arquivos modificados: index.html, sw.js (opencity-v6.58), PROGRESSO.txt.
+[TESTADO] sintaxe (node --check) e simulacao do modulo em node com mapa falso (sem erros, ~280-680 caixas por quadro nos piores trechos antes do teto de vertices).
+        NAO abri o jogo em navegador/celular real: nao vi como ficou visualmente nem medi FPS.
+[FALTA] testar no A04: ver se orelhao/mesas nao ficam em cima da rua, ajustar densidade (probabilidades em build()), conferir a praia (borda do mapa);
+        ideias: carros antigos (Fusca/Chevette/Veraneio) parados, lan house, muro verde com bandeira pintada, pipas na laje, placas com texto.
