@@ -280,3 +280,98 @@ v5.7 - Portas com triangulo amarelo, entrada automatica e interior das lojas - F
 ## v6.42 - motos
 - Rodas com raios, aro e disco; para-lamas, retrovisores, escape, motor, lanterna, setas, pincas; 5 adesivagens na oficina.
 - Corrigido: acervo da v6.41 derrubava o modo 3D (peca is not defined); XT e XTZ sem modelo 3D.
+
+## v6.43 - garupa, moto-taxi, grau em 1a pessoa
+- Garotas esperando carona perto de bar, cafe, lanchonete, academia, shopping, hotel etc. (ate 7, icone 💃 no mapa 2D). De moto, devagar, perto dela: botao de acao "Chamar ... pra garupa" -> corrida com destino e pagamento.
+- Missoes > Moto-taxi: busque a passageira (marcada), leve ao destino. Cai se voce cair da moto ou descer. Passageira aparece na garupa em 2D e 3D.
+- Grau em 1a pessoa: camera olha pro ceu, sobe e recua, treme perto do limite, vinheta escura.
+[TESTADO] Chromium headless sem erros; embarque da passageira e camera do grau. NAO conferi o visual da garupa na moto nem no celular.
+
+## v6.44 - passarinhos, pipa, rinha, empurrar correndo
+- Gaiolas (14, nas casas): canto de bem-te-vi/canario/sabia por proximidade; comprar ($60-140, ate 3 carregados, cantam sozinhos) ou soltar (+REP). Passarinhos ambiente perto de arvores.
+- Pipa: criancas nas pracas/parques soltam pipa (losango colorido com linha). Falar com a crianca -> brincar (pipa emprestada), comprar cerol (nivel 0-3). Com pipa no ar, ande para guia-la; perto de outra pipa: "Passar cerol" (chance 50%+12%/nivel) corta a dela (+$25) ou perde a sua. Pipa cortada cai e a crianca solta outra depois de ~25s. Outras pipas tambem podem cortar a sua se ficar colada.
+- Rinha de galo: Seu Ze perto de um deposito/armazem/bar, com arena. Apostar 20/50/100/250 (paga 2x), comprar galo $250, treinar $120 (poder ate 5). Luta por rodadas: Voadora>Bloqueio>Bicada>Voadora.
+- Empurrar veiculo: segurando correr (Shift/botao) empurra mais rapido (moto 96, carro 58) gastando mais folego.
+[TESTADO] Chromium headless sem erros (menus, luta, sons). NAO testado visual em celular; criancas usam o modelo de NPC (reduzido), sem animacao de braco.
+
+## v6.45 - mapa gigante
+- Mundo de 448x320 para 1400x900 tiles (~3x mais area). Cidade original e ilha intactas.
+- Novas terras: continente leste e ilha sul. Pontes: leste (y~100, 56 tiles), sul (x~250, ~150 tiles) e a da ilha sul ao continente (y~730).
+- 5 rodovias grandes (8 tiles de largura, faixa dupla amarela, arvores nas margens).
+- 7 cidades novas com ruas, quadras, casas, predios, parques, postes e carros parados: PORTO DO SOL, SERRA ALTA, AGRO NORTE, CIDADE BAIXA, ILHA DO SUL, VILA DO MEIO, FARO (nome aparece no HUD; 1a visita da XP e dinheiro).
+- Minimapa em escala menor (MS .045) por causa do tamanho; GPS ignora predios fora da cidade para nao travar.
+[FALTA] transito de IA, pedestres, lojas funcionais e missoes nas cidades novas (so cenario por enquanto); testar desempenho no celular.
+
+## v6.46 - graficos lo-fi noturnos (referencia: Late Night Drive)
+- Ciclo dia/noite no modo 3D (Opcoes > Graficos > Horario: Noite, Entardecer, Dia, Ciclo). Padrao = Ciclo (1 dia = 36 min reais, comeca a noite). O horario fica salvo em localStorage (opencity_tod).
+- Ceu novo: gradiente, estrelas piscando, nuvens, lua com halo, sol no entardecer, estrela cadente, skyline distante com janelas acesas, neblina e bruma baixa.
+- Luzes dinamicas no shader: ate 12 luzes (postes, farois do carro/moto que voce dirige, giroflex da viatura, luz fraca ao redor do personagem a pe). Estrada molhada com reflexo dos postes. Mar com brilho da lua.
+- Janelas acesas de noite (quentes e algumas azuladas de TV), letreiros de neon nas lojas, lanternas e farois com brilho (halos com oclusao correta).
+- Pos-processo leve: vinheta azulada, vaga-lumes flutuando, dithering anti-banding, gradiente de cor mais frio nas sombras.
+- Opcoes novas: Estilo visual (Nitido / Suave / Pixel lo-fi) e Iluminacao noturna (Off / Normal / Total = mais vaga-lumes). Qualidade Baixa usa menos luzes e desliga reflexos.
+- Se o aparelho nao suportar o shader novo, o jogo volta sozinho ao visual antigo (sem quebrar).
+[TESTADO] Chromium headless (WebGL por software): noite, entardecer, dia e pixel lo-fi sem erros de console. NAO testado em celular real nem o desempenho no Samsung A04; se pesar, usar Qualidade Baixa ou Estilo Suave.
+[FALTA] ver farois/giroflex dirigindo de perto, chuva noturna, relogio do horario no HUD, lua refletida em poças.
+
+## v6.47 - RL (grau ao contrario / stoppie)
+- Na moto, em velocidade (>70), segure RL (tecla R no teclado, botao roxo RL no celular ao lado do GRAU): a moto freia suave e a roda de TRAS sobe (pivo na roda da frente).
+- Mesmo sistema do grau: barra de equilibrio (verde = x3), aviso "VAI CAPOTAR" acima de 1.08, capota acima de 1.12 (so perto da velocidade maxima). Bater com a moto empinada de tras tambem derruba.
+- Solte RL ou perca velocidade (<70) e ela pousa; pontua XP/dinheiro ao pousar (>0.6s). Missao de grau tambem conta RL.
+- Visual: 2D (roda de tras sobe, piloto inclina pra frente), 3D (pitch negativo, pivo na roda da frente) e 1a pessoa (camera olha pro chao).
+- Nao pode usar GRAU e RL ao mesmo tempo.
+[TESTADO] ver notas da entrega. NAO testado em celular real.
+
+## v6.48 - corte de giro, garagem, quebra-molas, racha, cachorros, radar, briga de transito
+- Modulo "v6.48" no fim do script do index.html. Objetos de rua (quebra-molas amarelo, radar) nascem onde ha carros de transito (= estrada). Desenhados so no modo 3D.
+- Corte de giro: acelerando com RPM no limite (ultima marcha ou cambio manual) o motor "corta" com apito e perde um pouco de velocidade.
+- Garagem: perto de casa (~700px) chamar moto e gratis; ao chegar em casa dirigindo, abastece e lava.
+- Quebra-molas: passar rapido (>110) freia e sacode; muito rapido (>260) tira vida.
+- Radar: aviso "RADAR A FRENTE" e multa (flash) se passar acima de 175.
+- Racha: perto de carro de transito (<110) aparece botao 🏁 RACHAR (tecla H): aposta $100, 1800px em linha reta; vence = +$200.
+- Cachorros: as vezes aparecem se estiver devagar/a pe; correm atras e mordem (-4 vida); fogem se acelerar (>140).
+- Briga de transito: bater de carro em carro do transito (50%, 30s de espera) abre briga em turnos (socar, defender, pagar $80, fugir).
+[TESTADO] ver entrega. NAO testado em celular real. Valores (LIM=175, chances) sao ajustaveis.
+
+## v6.49 - lava rapido, bar, grau no talo
+- LAVA RAPIDO: um predio da cidade (perto do inicio) vira "LAVA RAPIDO" com maquina em arco (escovas girando). Interagir (E) na porta: simples $25 (jato+enxague), completa com espuma $55 (espuma, escovas, enxague, secagem) ou completa+cera $85 (cera segura a sujeira por 10 min). O veiculo proprio/comprado a menos de 420 px entra na maquina sozinho; espuma e agua em particulas 3D, sons, sujeira zera.
+- BAR: interagir no bar abre o balcao: cerveja $12, conversar (falas e dicas, as vezes paga rodada), agua $5 (sobra), cardapio original e levantar. Bebida: >=3 balanca a direcao ao dirigir, >=4 embaca a tela; passa com o tempo (1 a cada 40 s) ou com agua.
+- GRAU NO TALO: a partir de 0.88 de empinada saem faiscas (ate 4/frame), agora tambem visiveis no 3D, com som de raspagem.
+[TESTADO] Chromium headless: lavagem completa (espuma/escovas), bar (cerveja/conversar), faiscas no grau 0.94 sem erros. NAO testado em celular real.
+
+[FEITO] v6.50 humanização total dos personagens (estilo da referência): NPCs usam chinelo (slide colorido) com bermuda, mais bermudas,
+        humanos suaves visíveis até 520 de distância (antes 230) e silhueta arredondada no lugar das caixas no LOD mais distante.
+[TESTADO] só sintaxe (node). NÃO testado em navegador/celular real.
+
+[FEITO] v6.51 articulação do corpo (hero3): tronco inclina ao correr, ombros giram contra o quadril, balanço lateral, corpo desce quando as pernas abrem (passo com pé no chão),
+        cotovelo dobra mais no balanço, respiração parado, pose de guarda de luta (o.fight / window.PFIGHT / ator de cena com .fight=1): joelhos dobrados, punhos no rosto.
+[TESTADO] só sintaxe. NÃO testado em navegador/celular real.
+
+[FEITO] v6.52 pé articulado (gira com o passo: calcanhar, planta e ponta; chinelo e tênis acompanham), punho fechado, soco animado,
+        pose de briga ligada: tecla V (guarda a pé), BRIGA DE TRÂNSITO (jogador desce do carro e o oponente aparece em guarda; Socar = soco animado),
+        cenas da história de briga (atores em guarda). Mais corpo: mais bermudas/chinelos, humanos suaves até 520 de distância.
+[TESTADO] navegador headless (Chromium): jogo abre sem erros, guarda e oponente renderizam. NÃO testado em celular real.
+
+[FEITO] v6.53 gráficos: copas de árvore arredondadas (blob3, só perto; longe continua leve), sombras redondas (elipse) em tudo que usa sombra3,
+        sombra nos NPCs e pedestres. [TESTADO] Chromium headless: sem erros, árvore e sombras renderizam. NÃO testado em celular real.
+
+[FEITO] v6.54 - 30 MINI SISTEMAS (modulo no fim do script do index.html). Abrir: botao 🎲 (esquerda, abaixo da missao) ou tecla K. 6 categorias:
+  SORTE (6): raspadinha, cara ou coroa, dados, roleta, loteria, pedra-papel-tesoura (apostas com saldo; casa sempre leva uma vantagem pequena).
+  DINHEIRO (5): cofrinho (2% a cada 2 min de jogo), emprestimo do amigo ($100 -> devolve $120; cobra $30 a cada 90 s), doar (+reputacao), vender itens da mochila, sorteio do dia (1x por dia).
+  SAUDE (6): meditar, alongar, beber agua (usa a mochila), cochilo, cha caseiro, lanche por app ($20, chega em 15 s). Os com cooldown avisam o tempo restante.
+  PROGRESSO (5): metas diarias (3, pagam $50 + 20 XP sozinhas), conquistas (12, pagam $100 + 50 XP), estatisticas, sequencia diaria (bonus $25 x dias, ate 7), anotacoes (salvas).
+  CIDADE (5): taxi pra casa ($30, so a pe), achados no chao (andando a pe, acha $ ou agua), selfie (+8 XP), cumprimentar morador (+1 rep), cronometro.
+  FERRAMENTAS (3): bussola de casa (distancia e direcao), modo foto (esconde o HUD 8 s), relogio (hora real + tempo de jogo).
+- Estado proprio em localStorage "oc_mini" (nao mexe no save principal). Nada do que existia foi removido; o modulo so le S, bag, P, drv, peds e usa pl()/closeP() do jogo.
+- A variavel intro do jogo ficava escondida num bloco: adicionado window.OCINTRO=()=>intro (1 linha). Flash proprio do modulo (overlay) porque flash() do jogo nao e visivel la.
+[TESTADO] Chromium headless: jogo abre sem erros, hub e categorias abrem, os 30 sistemas rodam sem erro, metas e conquistas disparam sozinhas, botao visivel no HUD. NAO testado em celular real (posicao do botao 🎲 perto do joystick pode precisar de ajuste).
+[FALTA] testar no A04; ajustar premios/precos se ficar facil demais; ideias futuras: mini sistemas que aparecem no mapa (nao so no menu).
+
+[FEITO] v6.55 - categoria ✨ EXTRAS no hub 🎲 (+10, total 40 mini sistemas): pescar, caca-niquel ($10), horoscopo (+10 XP 1x/dia), charada ($15), conta rapida ($10), caixa misteriosa ($25), radio (melodia), bico de limpeza (+$12 em 5 s), flexoes (+10 XP), dica da cidade.
+        +3 conquistas (pescador, cerebro, apostador veterano) -> total 15. sw.js = opencity-v6.55.
+[TESTADO] Chromium headless: sem erros de console, os 40 sistemas abrem e rodam. NAO testado em celular real.
+[FALTA] testar no A04; mini sistemas visiveis no mapa (nao so no menu); ajustar premios se ficar facil.
+
+[FEITO] v6.56 - categoria 🎮 MAIS no hub 🎲 (+10, total 50 mini sistemas): corrida de cavalos, dardos, carta alta, par ou impar, horta (planta $5, colhe $15 em 60 s), galinheiro (ovo a cada 2 min, $4 cada), missao relampago (100 m a pe em 2 min = $40), reciclar latinhas, alimentar cachorro de rua (+2 rep), estudar (+15 XP).
+        +2 conquistas (fazendeiro, relampago) -> total 17. sw.js = opencity-v6.56.
+[TESTADO] Chromium headless: sem erros de console, os 50 sistemas abrem e rodam. NAO testado em celular real.
+[FALTA] testar no A04; mini sistemas visiveis no mapa (nao so no menu); ajustar premios se ficar facil.
